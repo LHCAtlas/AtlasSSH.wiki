@@ -4,7 +4,7 @@ The repo contains code to help with using and accessing GRID datasets in the Atl
 
 ## Commands
 
-This module includes a PowerShell Module with two commands.
+This module includes a PowerShell Module with two commands. Make sure to understand configuration before you try to use these commands - they are useless without it!
 
 ### Installation
 
