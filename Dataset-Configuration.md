@@ -41,6 +41,36 @@ Each configuration is a location that the tools can download files from the GRID
 
 * Priority - When multiple configurations look like they will work, priority is used to decide which one to try first, then second, etc. For example, the "local" is rated with the highest. This means the system will look for files on the local system first. Failing that, it might look for files at the UW server if that was the next valid configuration.
 
+## What is a Linux Machine?
+
+Below we refer to Linux machines - and using them to download ATLAS GRID datasets. Specifically, this machine:
+
+* The command "setupATLAS" must do the same thing that it does in ATLAS
+* Rucio clients must be available on that machine (via localSetupRucioClients after the setupATLAS).
+* You must have a valid globus GRID cert installed such that the command "voms-proxy-init -voms ATLAS" works. The voms-proxy-init is expected to ask for a password as well.
+
+## Passwords
+
+Passwords for accounts and your GRID cert are not stored in this configuration file. Instead they are stored in the secure Windows password store. They should propagate to other machines where the same account is used to log in, but may not (for obvious (security) reasons, password propagation rules aren't trivial).
+
+To add the required passwords:
+
 ## Local Configuration
 
 ## Remote with Windows Visible Configuration
+
+This configuration is useful when you have a Linux machine that can download datasets to a disk that is visible to your windows computer. This is usually accomplished by sharing a disk via SAMBA or similar.
+
+Here is a sample configuration:
+
+    CERN.DNSEndString = .cern.ch
+    CERN.Name = CERN
+    CERN.WindowsPath = \\uw01.myds.me\LLPData\GRIDDS
+    CERN.LinuxPath = /LLPData/GRIDDS
+    CERN.LocationType = LinuxWithWindowsReflector
+    CERN.LinuxHost = pcatuw4.cern.ch
+    CERN.LinuxUserName = gwatts
+    CERN.LinuxFetcherType = LinuxFetcher
+    CERN.Priority = 10
+
+
