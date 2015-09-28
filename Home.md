@@ -1,0 +1,17 @@
+#AtlasSSH
+
+The repo contains code to help with using and accessing GRID datasets in the Atlas experiment's GRID infrastructure (@CERN). Its basic goal is to trivially translate a GRID dataset name into a list of locally accessible files.
+
+## Commands
+
+This module includes a PowerShell Module with two commands.
+
+### Installation
+
+### Get-GRIDDatasetLocations
+
+### Get-GRIDDataset
+
+## Library
+
+This code can also be used in any .NET program that wishes to give a dataset name and return a list of locally accessible files.
