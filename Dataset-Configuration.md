@@ -20,6 +20,27 @@ The configuration file must be named AtlasSSHConfig.txt. The following locations
 
 I personally use the OneDrive directory - the configuration is designed to be re-used on multiple machines.
 
+## Syntax
+
+The file syntax is very simple.
+
+Any text after the hash ("#") character is considered a comment.
+
+Lines are a key-value pair, for example:
+
+    Local.Name = Local
+    Local.Paths = D:\GRIDDS
+    Local.LocationType = LocalWindowsFilesystem
+    Local.Priority = 100 # Definately use this if possible!
+
+The key consists of two parts: <config-name>.<parameter>. Both are required. The config-name is arbitrary and you may choose as you like. The parameter names are discussed below.
+
+Each configuration is a location that the tools can download files from the GRID - or access files on the GRID. There are several required parameters in each configuration.
+
+* Name - The name to be used when interacting with the user. For example, it might be used when you want to specify using a specific location to drive the download (via the -Location flag on Get-GRIDDataset).
+
+* Priority - When multiple configurations look like they will work, priority is used to decide which one to try first, then second, etc. For example, the "local" is rated with the highest. This means the system will look for files on the local system first. Failing that, it might look for files at the UW server if that was the next valid configuration.
+
 ## Local Configuration
 
 ## Remote with Windows Visible Configuration
