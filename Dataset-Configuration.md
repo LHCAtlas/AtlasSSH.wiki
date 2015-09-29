@@ -83,4 +83,14 @@ This example is for a NAS that is cross mounted for Windows and Linux. For Linux
 
 Parameters:
 
-* 
+* LocationType - Must be "LinuxWithWindowsReflector"
+* Priority - Should probably be low - like 10. Certainly lower than a Local configuration, that way files will be first grabbed locally and then from this location, which is likely more "remote".
+* Name - see above
+* DNSEndsWith - This configuration will only be active if the DNS name assigned to your machine ends with these characters. For example, everything here is firewalled, so if I am outside of CERN, I can't access it - so this is setup so the configuration becomes inactive outside the firewall.
+* WindowsPath - Where, from the windows side, can the root of the datastore be found?
+* LinuxPath - where, from the Linux side, can the root of the datastore be found?
+* LinuxHost - the host to use to download the datafiles
+* LinuxUserName - the username to access the host. You must have a generic credentials created for the password. The network name of the credential should be the host name, the username should be this, and the password should be the password you use to access the host.
+* LinuxFetcherType - this must be LinuxFetcher.
+
+Finally, you must also specify a GRID certificate password...
