@@ -41,6 +41,8 @@ Each configuration is a location that the tools can download files from the GRID
 
 * Priority - When multiple configurations look like they will work, priority is used to decide which one to try first, then second, etc. For example, the "local" is rated with the highest. This means the system will look for files on the local system first. Failing that, it might look for files at the UW server if that was the next valid configuration.
 
+* LocationType - Tells the infrastructure if this is a local or remote with windows visible configuration. See below. Basically, it translates into what kind of object is created to handle the GRID dataset fetch requests.
+
 ## What is a Linux Machine?
 
 Below we refer to Linux machines - and using them to download ATLAS GRID datasets. Specifically, this machine:
@@ -55,6 +57,10 @@ Passwords for accounts and your GRID cert are not stored in this configuration f
 
 To add the required passwords:
 
+1. Type "Network Passwords" into the windows search box, and open the "Manage Network Passwords" control panel.
+2. Scroll down to the "Generic Credentials".
+3. Click "Add a generic credential" as needed. See below for what information the credential must contain.
+
 ## Local Configuration
 
 ## Remote with Windows Visible Configuration
@@ -63,14 +69,18 @@ This configuration is useful when you have a Linux machine that can download dat
 
 Here is a sample configuration:
 
-    CERN.DNSEndString = .cern.ch
+    CERN.LocationType = LinuxWithWindowsReflector
+    CERN.Priority = 10
     CERN.Name = CERN
+    CERN.DNSEndString = .cern.ch
     CERN.WindowsPath = \\uw01.myds.me\LLPData\GRIDDS
     CERN.LinuxPath = /LLPData/GRIDDS
-    CERN.LocationType = LinuxWithWindowsReflector
     CERN.LinuxHost = pcatuw4.cern.ch
     CERN.LinuxUserName = gwatts
     CERN.LinuxFetcherType = LinuxFetcher
-    CERN.Priority = 10
 
+This example is for a NAS that is cross mounted for Windows and Linux. For Linux it is mounted on /LLPData on pcatuw4. BTW, since the NAS (and most things like it) are usually password protected, you should make sure your PC can open that directory before you use it - likely you will need to store some credentials in order to be able to see the NAS at will.
 
+Parameters:
+
+* 
