@@ -8,6 +8,16 @@ This module includes a PowerShell Module with two commands. Make sure to underst
 
 ### Installation
 
+This is a one-time task on each machine.
+
+#### Windows 10
+
+1. This package is exported on [myget](https://www.myget.org/feed/gwatts-powershell/package/nuget/PSAtlasDatasetCommands). You must declare the myget feed to your system so it knows where to look.
+
+#### Other Windows Versions
+
+I don't have any right now, so I've not tried it... but the above won't work unless you have the latest PowerShell and Windows Management Framework (WMF) installed (5.0).
+
 ### Get-GRIDDatasetLocations
 
 ### Get-GRIDDataset
