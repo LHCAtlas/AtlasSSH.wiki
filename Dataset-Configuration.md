@@ -64,9 +64,9 @@ To add the required passwords:
 ## Local Configuration
 
     Local.Name = Local
-    Local.Paths = D:\GRIDDS
     Local.LocationType = LocalWindowsFilesystem
     Local.Priority = 100 # Definately use this if possible!
+    Local.Paths = D:\GRIDDS
     
     # In case we aren't at either UW or CERN, pull datafiles we must have
     # from here.
@@ -76,6 +76,18 @@ To add the required passwords:
     Local.LinuxTempLocation = /tmp/gwattsdownloads
 
 A local configuration consists of two parts - the first part describes where to find datasets on the local computer. The second describes where to fetch datasets from if there are no other Remote locations available (see below).
+
+* Name - See above
+* LocationType - for a local location, this must be LocalWindowsFilesystem.
+* Priority - Generally something high - so that the system looks here for files first, and across the network second.
+* Paths - A ?? separated list of Paths where the system can look. Each one will be tried in turn (so it is best not to include network paths if you are on a portable that might move around). When data is to be written out, the first path that exists in the list will be used. This should support multiple laptops and desktop configurations. Note that you must create the path yourself - the system will not do it for you!! Once the root directory is created, the system will take care of everything else.
+
+When you ask for a file to be loaded into the local store, the system will generally first see if the file is already there. If not, it will next search to see if some remote with windows access is available, and then copy from there. If none are available (e.g. you are in a hotel room), then it will use the following settings to download it and copy it.
+
+* Local.LinuxFetcherType = LinuxFetcher
+* Local.LinuxHost = tev01.phys.washington.edu
+* Local.LinuxUserName = gwatts
+* Local.LinuxTempLocation = /tmp/gwattsdownloads
 
 ## Remote with Windows Visible Configuration
 
