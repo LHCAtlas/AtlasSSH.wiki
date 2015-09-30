@@ -71,9 +71,9 @@ To add the required passwords:
     # In case we aren't at either UW or CERN, pull datafiles we must have
     # from here.
     Local.LinuxFetcherType = LinuxFetcher
-    Local.LinuxHost = tev01.phys.washington.edu
-    Local.LinuxUserName = gwatts
-    Local.LinuxTempLocation = /tmp/gwattsdownloads
+    Local.LinuxHost = mylinuxbox.phys.washington.edu
+    Local.LinuxUserName = myusername
+    Local.LinuxTempLocation = /tmp/mydownloadstash
 
 A local configuration consists of two parts - the first part describes where to find datasets on the local computer. The second describes where to fetch datasets from if there are no other Remote locations available (see below).
 
@@ -84,10 +84,10 @@ A local configuration consists of two parts - the first part describes where to 
 
 When you ask for a file to be loaded into the local store, the system will generally first see if the file is already there. If not, it will next search to see if some remote with windows access is available, and then copy from there. If none are available (e.g. you are in a hotel room), then it will use the following settings to download it and copy it.
 
-* Local.LinuxFetcherType = LinuxFetcher
-* Local.LinuxHost = tev01.phys.washington.edu
-* Local.LinuxUserName = gwatts
-* Local.LinuxTempLocation = /tmp/gwattsdownloads
+* LinuxFetcherType = This must be LinuxFetcher.
+* LinuxHost - the remote Linux machine that should be connected to.
+* LinuxUserName - username to access the Linux box (and grid cert). You must create a generic password entry with the network name as the LinuxHost, the username as specified here, and the password for access.
+* LinuxTempLocation - where on the Linux system the GRID download can be placed while it is copied to your local machine. If all goes well, the data should be deleted from this location.
 
 ## Remote with Windows Visible Configuration
 
