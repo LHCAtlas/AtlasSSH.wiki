@@ -63,6 +63,20 @@ To add the required passwords:
 
 ## Local Configuration
 
+    Local.Name = Local
+    Local.Paths = D:\GRIDDS
+    Local.LocationType = LocalWindowsFilesystem
+    Local.Priority = 100 # Definately use this if possible!
+    
+    # In case we aren't at either UW or CERN, pull datafiles we must have
+    # from here.
+    Local.LinuxFetcherType = LinuxFetcher
+    Local.LinuxHost = tev01.phys.washington.edu
+    Local.LinuxUserName = gwatts
+    Local.LinuxTempLocation = /tmp/gwattsdownloads
+
+A local configuration consists of two parts - the first part describes where to find datasets on the local computer. The second describes where to fetch datasets from if there are no other Remote locations available (see below).
+
 ## Remote with Windows Visible Configuration
 
 This configuration is useful when you have a Linux machine that can download datasets to a disk that is visible to your windows computer. This is usually accomplished by sharing a disk via SAMBA or similar.
@@ -73,9 +87,9 @@ Here is a sample configuration:
     CERN.Priority = 10
     CERN.Name = CERN
     CERN.DNSEndString = .cern.ch
-    CERN.WindowsPath = \\uw01.myds.me\LLPData\GRIDDS
+    CERN.WindowsPath = \\mynas.nas.me\LLPData\GRIDDS
     CERN.LinuxPath = /LLPData/GRIDDS
-    CERN.LinuxHost = pcatuw4.cern.ch
+    CERN.LinuxHost = mycernpc.cern.ch
     CERN.LinuxUserName = gwatts
     CERN.LinuxFetcherType = LinuxFetcher
 
@@ -93,4 +107,4 @@ Parameters:
 * LinuxUserName - the username to access the host. You must have a generic credentials created for the password. The network name of the credential should be the host name, the username should be this, and the password should be the password you use to access the host.
 * LinuxFetcherType - this must be LinuxFetcher.
 
-Finally, you must also specify a GRID certificate password...
+Finally, you must also specify a GRID certificate password.
