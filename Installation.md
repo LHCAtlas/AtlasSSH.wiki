@@ -22,9 +22,13 @@ And to install it:
 
     find-module PSAtlasDatasetCommands | Install-Module -scope CurrentUser
 
+## Update
+
 Finally, the update-module command will update it if the remote has a newer version than your system:
 
     update-module PSAtlasDatasetCommands 
+
+In my experience you will have to exit the powershell console and re-start it to pick up the new version.
 
 # Windows 8/7
 
