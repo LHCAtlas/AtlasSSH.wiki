@@ -17,8 +17,9 @@ The configuration file must be named AtlasSSHConfig.txt. The following locations
 1. The current working directory
 1. The Documents directory
 1. The OneDrive root directory
+1. The ".AtlasSSH" directory under your OneDrive root directory
 
-I personally use the OneDrive directory - the configuration is designed to be re-used on multiple machines.
+I personally use the OneDrive directory - the configuration file format is designed to be re-used on multiple machines.
 
 ## Syntax
 
