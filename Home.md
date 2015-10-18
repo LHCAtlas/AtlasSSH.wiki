@@ -8,20 +8,20 @@ This module includes a PowerShell Module with two commands. Make sure to underst
 
 ### Installation
 
-This is a one-time task on each machine.
-
-#### Windows 10
-
-1. This package is exported on [myget](https://www.myget.org/feed/gwatts-powershell/package/nuget/PSAtlasDatasetCommands). You must declare the myget feed to your system so it knows where to look.
-
-#### Other Windows Versions
-
-I don't have any right now, so I've not tried it... but the above won't work unless you have the latest PowerShell and Windows Management Framework (WMF) installed (5.0).
+This is a one-time task on each machine. As windows 10 becomes more popular, this will get simpler. Detailed instructions can be found [here](https://github.com/LHCAtlas/AtlasSSH/wiki/Installation).
 
 ### Get-GRIDDatasetLocations
 
+Run this command to check to see if your configuration file is working properly. It will report a list of the configurations that are valid for wherever your computer is currently located.
+
 ### Get-GRIDDataset
+
+Use this command to fetch a dataset. There is one main argument, the dataset name. It will pull it down to the highest priority location (except for Local). Use the -nFiles argument to fetch only a subset of files.
+
+If you have multiple locations active, you can force it to choose an active location using the -Location argument.
+
+The "Local" location is special. If you use that location, then the files will be downloaded to your local computer. Note that a spot for the files must have already been created, or the fetch will fail.
 
 ## Library
 
-This code can also be used in any .NET program that wishes to give a dataset name and return a list of locally accessible files.
+This is coming soon - will give the same access to anyone running remotely.
